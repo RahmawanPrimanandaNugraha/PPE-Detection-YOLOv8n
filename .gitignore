@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Private data and local paths
+datasets/
+dataset/
+data.yaml
+
+# Training runs and intermediate checkpoints
+runs/
+exported_sm/
+*.pt
+*.onnx
+
+# Do not ignore models/best_int8.tflite: this is the published inference model.
+
+# Unverified QR-code test artifact; do not publish its external destination.
+results/Dokumentasi Pengujian.png

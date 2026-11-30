@@ -1,0 +1,14 @@
+path: /PATH/TO/PRIVATE-DATASET
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 14
+names: ['Fall-Detected', 'Gloves', 'Goggles', 'Hardhat', 'Ladder', 'Mask', 'NO-Gloves', 'NO-Goggles', 'NO-Hardhat', 'NO-Mask', 'NO-Safety Vest', 'Person', 'Safety Cone', 'Safety Vest']
+
+roboflow:
+  workspace: roboflow-universe-projects
+  project: personal-protective-equipment-combined-model
+  version: 4
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/roboflow-universe-projects/personal-protective-equipment-combined-model/dataset/4
