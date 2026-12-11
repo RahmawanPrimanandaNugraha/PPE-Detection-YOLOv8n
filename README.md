@@ -11,6 +11,16 @@ Repository portofolio sistem deteksi PPE/APD pada Raspberry Pi dengan dua mode: 
 - `configs/data.yaml.example`: konfigurasi contoh; dataset tidak disertakan.
 - `docs/AUDIT_REPORT.md`: hasil pemeriksaan awal dan batasan verifikasi.
 
+## Aturan tambahan pada deteksi `NO-*` (single camera)
+
+Tidak semua deteksi `NO-*` berasal langsung dari model. Pada `src/single_camera.py`, fungsi
+`infer_missing_ppe()` menambahkan deteksi `NO-*` secara heuristik jika ada `Person` tetapi APD
+yang sesuai tidak terdeteksi. Keterbatasannya:
+
+- Hanya orang dengan kotak deteksi terbesar yang diperiksa.
+- Keberadaan APD dicek di seluruh frame, sehingga APD milik orang lain dapat memengaruhi hasil.
+- Aturan ini belum dievaluasi terhadap false positive.
+
 ## Persyaratan runtime
 Target lingkungan pengguna: Raspberry Pi dengan Python 3.11. Paket yang diperlukan dari source runtime mencakup OpenCV, NumPy, `tflite-runtime`, dan `RPi.GPIO`. Versi paket belum dipatok karena perlu diambil dari lingkungan Raspberry Pi yang berhasil menjalankan model.
 
